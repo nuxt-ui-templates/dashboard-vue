@@ -8,21 +8,24 @@ import { useDashboard } from '../composables/useDashboard'
 const toast = useToast()
 const route = useRoute()
 
-const { isSidebarOpen, isSearchOpen } = useDashboard()
+const { isSidebarOpen, isSearchOpen, closeSidebarOnMobile } = useDashboard()
 
 const links = [[{
   label: 'Home',
   icon: 'i-lucide-house',
-  to: '/'
+  to: '/',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
   to: '/inbox',
-  badge: '4'
+  badge: '4',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Customers',
   icon: 'i-lucide-users',
-  to: '/customers'
+  to: '/customers',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Settings',
   to: '/settings',
@@ -32,16 +35,20 @@ const links = [[{
   children: [{
     label: 'General',
     to: '/settings',
-    exact: true
+    exact: true,
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Members',
-    to: '/settings/members'
+    to: '/settings/members',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Notifications',
-    to: '/settings/notifications'
+    to: '/settings/notifications',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Security',
-    to: '/settings/security'
+    to: '/settings/security',
+    onSelect: closeSidebarOnMobile
   }]
 }], [{
   label: 'Feedback',
