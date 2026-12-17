@@ -47,8 +47,8 @@ function onSubmit() {
 </script>
 
 <template>
-  <UDashboardPanel id="inbox-2">
-    <UDashboardNavbar :title="mail.subject" :toggle="false">
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <UButton
           icon="i-lucide-x"
@@ -80,7 +80,7 @@ function onSubmit() {
           />
         </UDropdownMenu>
       </template>
-    </UDashboardNavbar>
+    </AppNavbar>
 
     <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
       <div class="flex items-start gap-4 sm:my-1.5">
@@ -162,5 +162,5 @@ function onSubmit() {
         </form>
       </UCard>
     </div>
-  </UDashboardPanel>
+  </div>
 </template>
