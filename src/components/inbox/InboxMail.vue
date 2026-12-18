@@ -47,7 +47,7 @@ function onSubmit() {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="flex flex-col flex-1 min-w-0 min-h-0">
     <AppNavbar :title="mail.subject" :collapse="false">
       <template #leading>
         <UButton
