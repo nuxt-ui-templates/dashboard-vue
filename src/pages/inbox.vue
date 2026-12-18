@@ -48,33 +48,35 @@ const isMobile = breakpoints.smaller('lg')
 </script>
 
 <template>
-  <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
-    <AppNavbar title="Inbox">
-      <template #trailing>
-        <UBadge :label="filteredMails.length" variant="subtle" />
+  <div class="flex flex-1 min-w-0">
+    <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+      <AppNavbar title="Inbox">
+        <template #trailing>
+          <UBadge :label="filteredMails.length" variant="subtle" />
+        </template>
+
+        <template #right>
+          <UTabs
+            v-model="selectedTab"
+            :items="tabItems"
+            :content="false"
+            size="xs"
+          />
+        </template>
+      </AppNavbar>
+
+      <InboxList v-model="selectedMail" :mails="filteredMails" />
+    </div>
+
+    <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
+    <div v-else class="hidden lg:flex flex-1 items-center justify-center">
+      <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
+    </div>
+
+    <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
+      <template #content>
+        <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
       </template>
-
-      <template #right>
-        <UTabs
-          v-model="selectedTab"
-          :items="tabItems"
-          :content="false"
-          size="xs"
-        />
-      </template>
-    </AppNavbar>
-
-    <InboxList v-model="selectedMail" :mails="filteredMails" />
+    </USlideover>
   </div>
-
-  <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-  <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-    <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
-  </div>
-
-  <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
-    <template #content>
-      <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-    </template>
-  </USlideover>
 </template>
