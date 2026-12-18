@@ -26,7 +26,7 @@ if (cookie.value !== 'accepted') {
 </script>
 
 <template>
-  <div class="flex h-svh overflow-hidden">
+  <div class="fixed inset-0 flex overflow-hidden">
     <AppSidebar />
 
     <RouterView />
